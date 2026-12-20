@@ -2,6 +2,7 @@ import { isAdmin } from "@/lib/auth";
 import { allBookings } from "@/lib/store";
 import { loginAction } from "./actions";
 import AdminBoard from "./AdminBoard";
+import { mailEnabled } from "@/lib/mail";
 import { site } from "@/site.config";
 
 export const dynamic = "force-dynamic";
@@ -29,5 +30,5 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
     );
 
   const bookings = await allBookings();
-  return <AdminBoard bookings={bookings} />;
+  return <AdminBoard bookings={bookings} mail={mailEnabled()} />;
 }

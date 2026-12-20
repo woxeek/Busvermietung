@@ -12,7 +12,7 @@ export default function BookingForm() {
   const [time, setTime] = useState(site.pickupTimes[1]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const [done, setDone] = useState<Range | null>(null);
+  const [done, setDone] = useState<(Range & { email: string }) | null>(null);
 
   const load = () =>
     fetch("/api/bookings", { cache: "no-store" })
@@ -45,7 +45,7 @@ export default function BookingForm() {
       load();
       return;
     }
-    setDone(range);
+    setDone({ ...range, email: String(f.get("email") || "") });
     setRange(null);
     load();
   }
@@ -56,8 +56,8 @@ export default function BookingForm() {
         <div className="check">✓</div>
         <h3>Anfrage gesendet!</h3>
         <p>
-          Danke! Wir haben deine Anfrage für <b>{fmtRange(done.from, done.to)}</b> bekommen und melden uns so schnell wie
-          möglich zur Bestätigung.
+          Danke! Deine Anfrage für <b>{fmtRange(done.from, done.to)}</b> ist bei uns. Sobald wir den Termin bestätigen,
+          bekommst du eine E-Mail an <b>{done.email}</b>.
         </p>
         <button className="pill light" onClick={() => setDone(null)}>
           Weitere Anfrage
@@ -117,8 +117,8 @@ export default function BookingForm() {
           <input name="phone" required type="tel" autoComplete="tel" placeholder="0660 1234567" />
         </label>
         <label>
-          E-Mail
-          <input name="email" type="email" autoComplete="email" placeholder="optional" />
+          E-Mail *
+          <input name="email" type="email" required autoComplete="email" placeholder="für die Bestätigung" />
         </label>
         <label>
           Nachricht
@@ -131,7 +131,7 @@ export default function BookingForm() {
           {busy ? "Wird gesendet …" : "Unverbindlich anfragen"}
         </button>
         <p className="fine">
-          Die Reservierung ist erst nach unserer Bestätigung fix. Lieber anrufen? <a href={telHref} style={{ whiteSpace: "nowrap" }}>{site.phone}</a>
+          Fix ist der Termin, sobald du unsere Bestätigungs-E-Mail hast. Lieber anrufen? <a href={telHref} style={{ whiteSpace: "nowrap" }}>{site.phone}</a>
         </p>
       </form>
     </div>

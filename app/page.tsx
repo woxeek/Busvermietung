@@ -8,6 +8,7 @@ const I = {
   tool: "M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4 2.5-2.5z",
   sofa: "M4 11V8a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v3M2 13a2 2 0 0 1 4 0v2h12v-2a2 2 0 0 1 4 0v5H2v-5zM5 18v2M19 18v2",
   trash: "M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6",
+  cal: "M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6zM4 10h16M8 2v4M16 2v4",
   phone:
     "M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z",
 };
@@ -173,8 +174,25 @@ export default function Home() {
             <div className="head" data-reveal>
               <p className="eyebrow">Reservieren</p>
               <h2>Wann brauchst du den Bus?</h2>
+              <p className="sub">Ganz einfach – online oder per Telefon.</p>
             </div>
-            <div data-reveal>
+            <div className="ways" data-reveal>
+              <a href="#buchen" className="way">
+                <span className="way-i"><Icon d={I.cal} /></span>
+                <div>
+                  <b>Online reservieren</b>
+                  <span>Tage wählen, Anfrage senden – die Bestätigung kommt per E-Mail.</span>
+                </div>
+              </a>
+              <a href={telHref} className="way">
+                <span className="way-i"><Icon d={I.phone} /></span>
+                <div>
+                  <b>Telefonisch</b>
+                  <span>{site.phone} – wir tragen dich direkt ein.</span>
+                </div>
+              </a>
+            </div>
+            <div id="buchen" data-reveal>
               <BookingForm />
             </div>
           </div>

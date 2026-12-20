@@ -9,7 +9,7 @@ export const site = {
   van: "Mercedes-Benz Vito Kastenwagen",
 
   // Kontakt (TODO: echte Daten eintragen)
-  phone: "+43 660 0000000",
+  phone: "+43 660 6690064",
   email: "info@weinviertler-busvermietung.at",
   address: "Musterstraße 1, 2130 Mistelbach",
   owner: "Max Mustermann",
@@ -52,7 +52,7 @@ export const site = {
     },
     {
       q: "Wie läuft die Reservierung ab?",
-      a: "Du wählst online deine Tage und schickst die Anfrage. Wir melden uns kurz per Telefon oder WhatsApp und bestätigen den Termin.",
+      a: "Entweder online: Tage im Kalender wählen und Anfrage senden – sobald wir den Termin bestätigen, bekommst du automatisch eine E-Mail. Oder einfach anrufen, dann tragen wir dich direkt ein.",
     },
     {
       q: "Muss ich vollgetankt zurückgeben?",

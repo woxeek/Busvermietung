@@ -35,6 +35,8 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Maximal 60 Tage am Stück – bitte ruf uns an." }, { status: 400 });
   if (name.length < 2 || phone.replace(/\D/g, "").length < 6)
     return NextResponse.json({ error: "Bitte Name und Telefonnummer angeben." }, { status: 400 });
+  if (!/^\S+@\S+\.\S+$/.test(email))
+    return NextResponse.json({ error: "Bitte eine gültige E-Mail-Adresse angeben – dorthin schicken wir die Bestätigung." }, { status: 400 });
 
   const list = await allBookings();
   const blocked = new Set(blockedDays(list));

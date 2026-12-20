@@ -12,6 +12,7 @@ export type Booking = {
   status: Status;
   createdAt: number;
   manual?: boolean;
+  mailed?: "ok" | "fehler"; // Bestätigungs-Mail an Kunden
 };
 
 export const iso = (d: Date) =>

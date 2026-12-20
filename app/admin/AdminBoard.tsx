@@ -2,12 +2,12 @@
 import { useMemo, useState, useTransition } from "react";
 import Calendar from "@/components/Calendar";
 import { daysBetween, dayCount, fmtDay, fmtRange, iso, waLink, type Booking, type Status } from "@/lib/bookings";
-import { addManual, logoutAction, removeBooking, setStatus } from "./actions";
+import { addManual, logoutAction, removeBooking, resendMail, setStatus } from "./actions";
 import { site } from "@/site.config";
 
 type Tab = "neu" | "fix" | "kal" | "alt";
 
-export default function AdminBoard({ bookings }: { bookings: Booking[] }) {
+export default function AdminBoard({ bookings, mail }: { bookings: Booking[]; mail: boolean }) {
   const today = iso(new Date());
   const neu = bookings.filter((b) => b.status === "neu" && b.to >= today);
   const fix = bookings.filter((b) => b.status === "bestaetigt" && b.to >= today);
@@ -44,19 +44,17 @@ export default function AdminBoard({ bookings }: { bookings: Booking[] }) {
           <button className={tab === "neu" ? "on" : ""} onClick={() => setTab("neu")}>
             Neu {neu.length > 0 && <span className="dot">{neu.length}</span>}
           </button>
-          <button className={tab === "fix" ? "on" : ""} onClick={() => setTab("fix")}>
-            Fix
-          </button>
-          <button className={tab === "kal" ? "on" : ""} onClick={() => setTab("kal")}>
-            Kalender
-          </button>
-          <button className={tab === "alt" ? "on" : ""} onClick={() => setTab("alt")}>
-            Archiv
-          </button>
+          <button className={tab === "fix" ? "on" : ""} onClick={() => setTab("fix")}>Fix</button>
+          <button className={tab === "kal" ? "on" : ""} onClick={() => setTab("kal")}>Kalender</button>
+          <button className={tab === "alt" ? "on" : ""} onClick={() => setTab("alt")}>Archiv</button>
         </div>
       </header>
 
       <div className="adm-body">
+        {!mail && (
+          <p className="warn">E-Mail-Versand ist noch nicht eingerichtet – Bestätigungen gehen erst raus, wenn RESEND_API_KEY gesetzt ist.</p>
+        )}
+
         {tab === "kal" ? (
           <div className="adm-cal">
             <Calendar blocked={[]} readOnly marks={marks} />
@@ -70,31 +68,32 @@ export default function AdminBoard({ bookings }: { bookings: Booking[] }) {
             {tab === "neu" ? "Keine neuen Anfragen 👍" : tab === "fix" ? "Noch keine bestätigten Termine." : "Archiv ist leer."}
           </div>
         ) : (
-          list.map((b) => <Card key={b.id} b={b} archived={tab === "alt"} />)
+          list.map((b) => <Card key={b.id} b={b} archived={tab === "alt"} mail={mail} />)
         )}
 
         {tab !== "alt" &&
           (adding ? (
-            <AddForm onDone={() => { setAdding(false); setTab("fix"); }} />
+            <AddForm mail={mail} onDone={() => { setAdding(false); setTab("fix"); }} />
           ) : (
-            <button className="btn ghost full add" onClick={() => setAdding(true)}>
-              + Termin eintragen
-            </button>
+            <button className="btn ghost full add" onClick={() => setAdding(true)}>+ Termin eintragen</button>
           ))}
       </div>
     </main>
   );
 }
 
-function Card({ b, archived }: { b: Booking; archived: boolean }) {
+function Card({ b, archived, mail }: { b: Booking; archived: boolean; mail: boolean }) {
   const [pending, start] = useTransition();
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(b.status === "neu");
   const days = dayCount(b.from, b.to);
 
-  const act = (s: Status, q?: string) => {
-    if (q && !confirm(q)) return;
-    start(() => setStatus(b.id, s));
+  const confirmIt = () => {
+    const q = b.email && mail
+      ? `Termin von ${b.name} bestätigen?\n\n${b.email} bekommt automatisch eine Bestätigung per E-Mail.`
+      : `Termin von ${b.name} bestätigen?`;
+    if (confirm(q)) start(() => setStatus(b.id, "bestaetigt"));
   };
+  const cancelIt = (q: string) => confirm(q) && start(() => setStatus(b.id, "abgesagt"));
 
   const waText =
     b.status === "bestaetigt"
@@ -132,11 +131,26 @@ function Card({ b, archived }: { b: Booking; archived: boolean }) {
         </div>
       )}
 
+      {b.status === "bestaetigt" && !archived && (
+        <div className="card-mail">
+          {!b.email ? (
+            <span className="m-none">Keine E-Mail – Kunde per Anruf oder WhatsApp informieren</span>
+          ) : b.mailed === "ok" ? (
+            <span className="m-ok">✓ Bestätigung per E-Mail gesendet</span>
+          ) : (
+            <>
+              <span className="m-err">{b.mailed === "fehler" ? "E-Mail konnte nicht gesendet werden" : "Noch keine E-Mail gesendet"}</span>
+              {mail && <button className="link" onClick={() => start(() => resendMail(b.id))} disabled={pending}>Jetzt senden</button>}
+            </>
+          )}
+        </div>
+      )}
+
       <div className="card-act">
         {b.status === "neu" && !archived && (
           <>
-            <button className="btn ok" onClick={() => act("bestaetigt")} disabled={pending}>✓ Bestätigen</button>
-            <button className="btn no" onClick={() => act("abgesagt", `Anfrage von ${b.name} wirklich absagen?`)} disabled={pending}>✕ Absagen</button>
+            <button className="btn ok" onClick={confirmIt} disabled={pending}>✓ Bestätigen</button>
+            <button className="btn no" onClick={() => cancelIt(`Anfrage von ${b.name} wirklich absagen?`)} disabled={pending}>✕ Absagen</button>
           </>
         )}
         {b.phone && !archived && (
@@ -146,7 +160,7 @@ function Card({ b, archived }: { b: Booking; archived: boolean }) {
           </div>
         )}
         {b.status === "bestaetigt" && !archived && (
-          <button className="link danger" onClick={() => act("abgesagt", `Termin von ${b.name} wirklich stornieren?`)} disabled={pending}>
+          <button className="link danger" onClick={() => cancelIt(`Termin von ${b.name} wirklich stornieren?`)} disabled={pending}>
             Stornieren
           </button>
         )}
@@ -164,7 +178,7 @@ function Card({ b, archived }: { b: Booking; archived: boolean }) {
   );
 }
 
-function AddForm({ onDone }: { onDone: () => void }) {
+function AddForm({ onDone, mail }: { onDone: () => void; mail: boolean }) {
   const [err, setErr] = useState("");
   const [pending, start] = useTransition();
   return (
@@ -183,15 +197,27 @@ function AddForm({ onDone }: { onDone: () => void }) {
         <label>Von<input type="date" name="from" required /></label>
         <label>Bis<input type="date" name="to" /></label>
       </div>
+      <label>
+        Abholung um
+        <select name="time" defaultValue={site.pickupTimes[1]}>
+          {site.pickupTimes.map((t) => <option key={t} value={t}>{t} Uhr</option>)}
+        </select>
+      </label>
       <label>Name<input name="name" required placeholder="Name" /></label>
       <label>Telefon<input name="phone" type="tel" placeholder="optional" /></label>
+      <label>
+        E-Mail
+        <input name="email" type="email" placeholder="optional" />
+        <small className="hint-s">
+          {mail ? "Wenn eingetragen, bekommt der Kunde automatisch eine Bestätigung." : "E-Mail-Versand ist noch nicht eingerichtet."}
+        </small>
+      </label>
       <label>Notiz<input name="note" placeholder="optional" /></label>
       {err && <p className="err">{err}</p>}
       <div className="row2">
         <button type="button" className="btn ghost" onClick={onDone}>Abbrechen</button>
-        <button className="btn primary" disabled={pending}>Speichern</button>
+        <button className="btn primary" disabled={pending}>{pending ? "Speichert …" : "Speichern"}</button>
       </div>
     </form>
   );
 }
-
