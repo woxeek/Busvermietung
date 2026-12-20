@@ -2,206 +2,230 @@ import BookingForm from "@/components/BookingForm";
 import Reveal from "@/components/Reveal";
 import { site, telHref } from "@/site.config";
 
+const I = {
+  box: "M3 8l9-5 9 5v8l-9 5-9-5V8zm0 0l9 5 9-5M12 13v8",
+  tool: "M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4 2.5-2.5z",
+  sofa: "M4 11V8a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v3M2 13a2 2 0 0 1 4 0v2h12v-2a2 2 0 0 1 4 0v5H2v-5zM5 18v2M19 18v2",
+  trash: "M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6",
+  phone:
+    "M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z",
+};
+
+const Icon = ({ d }: { d: string }) => (
+  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <path d={d} />
+  </svg>
+);
+
 const uses = [
-  { t: "Umzug", d: "Kartons, Möbel, Waschmaschine – in einer Fahrt." },
-  { t: "Baustelle", d: "Werkzeug, Material, Gerüstteile. Sauber verstaut." },
-  { t: "Möbel holen", d: "Vom Möbelhaus oder von Willhaben direkt heim." },
-  { t: "Entrümpeln", d: "Keller leer, ab zum Altstoffsammelzentrum." },
+  { i: I.box, t: "Umzug", d: "Kartons, Möbel, Waschmaschine – in einer Fahrt." },
+  { i: I.tool, t: "Baustelle", d: "Werkzeug und Material sicher transportieren." },
+  { i: I.sofa, t: "Möbel holen", d: "Vom Möbelhaus oder Willhaben direkt nach Hause." },
+  { i: I.trash, t: "Entrümpeln", d: "Keller leer – ab zum Altstoffsammelzentrum." },
 ];
 
-const ticker = ["Umzug", "Baustelle", "Möbeltransport", "Entrümpelung", "Gartenabfall", "Flohmarkt", "Werkzeug", "Material"];
+const steps = [
+  { t: "Tage wählen", d: "Im Kalender siehst du sofort, wann der Bus frei ist." },
+  { t: "Anfrage senden", d: "Name und Telefon reichen. Wir bestätigen dir den Termin persönlich." },
+  { t: "Losfahren", d: "Schlüssel abholen, laden, fahren. Fertig." },
+];
 
 export default function Home() {
   return (
     <>
       <Reveal />
       <header className="hd">
-        <a href="#" className="hd-logo">
-          <span className="hd-w">Weinviertler </span>Busvermietung
-        </a>
-        <span className="hd-meta mono">MI · 2130 Mistelbach</span>
-        <a href={telHref} className="hd-tel mono" aria-label="Anrufen">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden>
-            <path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" />
-          </svg>
-          <span>{site.phone}</span>
-        </a>
-        <a href="#reservieren" className="hd-btn">Reservieren</a>
+        <div className="hd-in">
+          <a href="#" className="logo">
+            Weinviertler<span> Busvermietung</span>
+          </a>
+          <nav className="nav">
+            <a href="#fahrzeug">Fahrzeug</a>
+            <a href="#preise">Preise</a>
+            <a href="#faq">FAQ</a>
+          </nav>
+          <a href={telHref} className="hd-tel" aria-label="Anrufen">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden><path d={I.phone} /></svg>
+          </a>
+          <a href="#reservieren" className="pill dark sm">Reservieren</a>
+        </div>
       </header>
 
       <main>
-        {/* ── HERO ── */}
         <section className="hero">
-          <div className="hero-meta mono">
-            <span>[ Nº 01 ]</span>
-            <span>Transporter-Verleih</span>
-            <span className="hide-s">Weinviertel</span>
-            <span>Mo – So</span>
-          </div>
-
-          <h1 className="mega">
-            <span className="line"><span>Transporter</span></span>
-            <span className="line"><span>mieten<i>.</i></span></span>
-          </h1>
-
-          <div className="hero-grid">
-            <figure className="hero-photo">
-              <div className="hero-img">
-                <img src="/img/vito.jpg" alt="Weißer Mercedes-Benz Vito Kastenwagen" width={1181} height={749} />
-              </div>
-              <figcaption className="mono">Mercedes-Benz Vito Kastenwagen · Abb. ähnlich</figcaption>
-              <a href="#tarife" className="badge" aria-label={`ab ${site.pricePerDay} Euro pro Tag`}>
-                <svg viewBox="0 0 120 120" className="badge-ring" aria-hidden>
-                  <defs>
-                    <path id="ring" d="M60 60 m-47 0 a47 47 0 1 1 94 0 a47 47 0 1 1 -94 0" />
-                  </defs>
-                  <text>
-                    <textPath href="#ring" textLength="292" lengthAdjust="spacing">PRO TAG · {site.includedKm} KM INKLUSIVE · </textPath>
-                  </text>
-                </svg>
-                <span className="badge-p">
-                  <small>ab</small>
-                  {site.pricePerDay}€
-                </span>
-              </a>
-            </figure>
-
-            <div className="hero-side">
-              <p className="lead">
-                Ein Bus, ein Schlüssel, kein Papierkram. Freie Tage online checken, anfragen – wir bestätigen persönlich.
-              </p>
-              <dl className="facts mono">
-                <div><dt>Führerschein</dt><dd>B</dd></div>
-                <div><dt>Sitze</dt><dd>2 + Fahrer</dd></div>
-                <div><dt>Laderaum</dt><dd>≈ 5,5 m³</dd></div>
-              </dl>
-              <a href="#reservieren" className="cta">
-                <span>Freie Tage ansehen</span>
-                <span className="cta-arr">→</span>
-              </a>
+          <div className="hero-txt">
+            <p className="eyebrow">Mercedes-Benz Vito Kastenwagen · Mistelbach</p>
+            <h1>
+              Transporter mieten.
+              <br />
+              <span>Ohne Umwege.</span>
+            </h1>
+            <div className="hero-btns">
+              <a href="#reservieren" className="pill dark">Jetzt reservieren</a>
+              <a href="#preise" className="pill white">Preise ansehen</a>
             </div>
           </div>
+
+          <div className="hero-car">
+            <img
+              src="/img/vito.webp"
+              srcSet="/img/vito-sm.webp 619w, /img/vito.webp 1238w"
+              sizes="(max-width: 700px) 100vw, 860px"
+              alt="Weißer Mercedes-Benz Vito Kastenwagen"
+              width={1238}
+              height={629}
+            />
+          </div>
+
+          <dl className="stats">
+            <div><dt>Laderaum</dt><dd>5,5<small> m³</small></dd></div>
+            <div><dt>Nutzlast</dt><dd>1.000<small> kg</small></dd></div>
+            <div><dt>Führerschein</dt><dd>B</dd></div>
+            <div><dt>ab / Tag</dt><dd>{site.pricePerDay}<small> €</small></dd></div>
+          </dl>
         </section>
 
-        <div className="ticker" aria-hidden>
-          <div className="ticker-in">
-            {[...ticker, ...ticker].map((t, i) => (
-              <span key={i}>{t}<b>✕</b></span>
-            ))}
-          </div>
-        </div>
-
-        {/* ── FAHRZEUG ── */}
         <section id="fahrzeug" className="sec">
-          <div className="sec-label mono" data-reveal>
-            <span>01</span> Das Fahrzeug
-          </div>
-          <div className="veh">
-            <div data-reveal>
-              <h2 className="h2">Groß genug für den Umzug. Klein genug für jede Einfahrt.</h2>
-              <table className="sheet mono">
-                <tbody>
-                  <tr><th>Modell</th><td>{site.van}</td></tr>
+          <div className="wrap">
+            <div className="split">
+              <div className="split-img" data-reveal>
+                <img src="/img/cockpit.jpg" alt="Cockpit des Mercedes-Benz Vito" width={1050} height={529} loading="lazy" />
+              </div>
+              <div data-reveal>
+                <p className="eyebrow">Das Fahrzeug</p>
+                <h2>Viel Platz. Fährt sich wie ein Auto.</h2>
+                <p className="sub">
+                  Leicht zu fahren und mit Führerschein B erlaubt. Perfekt für alles, was nicht in den Kofferraum passt.
+                </p>
+                <dl className="specs">
                   {site.specs.map((s) => (
-                    <tr key={s.k}><th>{s.k}</th><td>{s.v}</td></tr>
+                    <div key={s.k}><dt>{s.k}</dt><dd>{s.v}</dd></div>
                   ))}
-                </tbody>
-              </table>
+                </dl>
+              </div>
             </div>
-            <figure className="veh-photo" data-reveal>
-              <img src="/img/cockpit.jpg" alt="Cockpit des Mercedes-Benz Vito" width={1050} height={649} loading="lazy" />
-              <figcaption className="mono">Fährt sich wie ein Auto.</figcaption>
-            </figure>
-          </div>
 
-          <ol className="uses">
-            {uses.map((u, i) => (
-              <li key={u.t} data-reveal style={{ transitionDelay: `${i * 60}ms` }}>
-                <span className="mono">0{i + 1}</span>
-                <h3>{u.t}</h3>
-                <p>{u.d}</p>
-              </li>
-            ))}
-          </ol>
+            <div className="uses">
+              {uses.map((u, i) => (
+                <div key={u.t} className="use" data-reveal style={{ transitionDelay: `${i * 60}ms` }}>
+                  <span className="use-i"><Icon d={u.i} /></span>
+                  <h3>{u.t}</h3>
+                  <p>{u.d}</p>
+                </div>
+              ))}
+            </div>
+          </div>
         </section>
 
-        {/* ── TARIFE ── */}
-        <section id="tarife" className="sec sec-ink">
-          <div className="sec-label mono" data-reveal>
-            <span>02</span> Tarife
+        <section id="preise" className="sec soft">
+          <div className="wrap">
+            <div className="head" data-reveal>
+              <p className="eyebrow">Preise</p>
+              <h2>Klar und fair.</h2>
+            </div>
+            <div className="prices">
+              {site.prices.map((p, i) => (
+                <div key={p.label} className={`price ${p.highlight ? "hl" : ""}`} data-reveal style={{ transitionDelay: `${i * 70}ms` }}>
+                  <div className="price-top">
+                    <span>{p.label}</span>
+                    {p.highlight && <em>Beliebt</em>}
+                  </div>
+                  <b>{p.price} €</b>
+                  <small>{p.note}</small>
+                  <a href="#reservieren" className={`pill ${p.highlight ? "white" : "light"} full`}>Reservieren</a>
+                </div>
+              ))}
+            </div>
+            <ul className="incl" data-reveal>
+              <li>{site.includedKm} km pro Tag inklusive</li>
+              <li>Kaution {site.deposit} € – sofort zurück</li>
+              <li>Voll übernehmen, voll zurück</li>
+            </ul>
           </div>
-          <div className="rates">
-            {site.prices.map((p, i) => (
-              <a href="#reservieren" key={p.label} className="rate" data-reveal style={{ transitionDelay: `${i * 70}ms` }}>
-                <span className="rate-l">{p.label}</span>
-                <span className="rate-n mono">{p.note}</span>
-                <span className="rate-p">{p.price}<small>€</small></span>
+        </section>
+
+        <section className="sec">
+          <div className="wrap">
+            <div className="head" data-reveal>
+              <p className="eyebrow">So geht&apos;s</p>
+              <h2>In drei Schritten zum Bus.</h2>
+            </div>
+            <ol className="steps">
+              {steps.map((s, i) => (
+                <li key={s.t} data-reveal style={{ transitionDelay: `${i * 70}ms` }}>
+                  <span>{i + 1}</span>
+                  <h3>{s.t}</h3>
+                  <p>{s.d}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <section id="reservieren" className="sec soft">
+          <div className="wrap">
+            <div className="head" data-reveal>
+              <p className="eyebrow">Reservieren</p>
+              <h2>Wann brauchst du den Bus?</h2>
+            </div>
+            <div data-reveal>
+              <BookingForm />
+            </div>
+          </div>
+        </section>
+
+        <section id="faq" className="sec">
+          <div className="wrap narrow">
+            <div className="head" data-reveal>
+              <p className="eyebrow">FAQ</p>
+              <h2>Häufige Fragen</h2>
+            </div>
+            <div className="faq" data-reveal>
+              {site.faq.map((f) => (
+                <details key={f.q}>
+                  <summary>{f.q}</summary>
+                  <p>{f.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="sec pt0">
+          <div className="wrap">
+            <div className="callout" data-reveal>
+              <div>
+                <h2>Noch Fragen?</h2>
+                <p>Ruf einfach an – wir helfen gerne weiter.</p>
+              </div>
+              <a href={telHref} className="pill white">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden><path d={I.phone} /></svg>
+                {site.phone}
               </a>
-            ))}
-          </div>
-          <ul className="small-print mono" data-reveal>
-            <li>{site.includedKm} km / Tag inkl. · danach {site.extraKm.toFixed(2).replace(".", ",")} € / km</li>
-            <li>Kaution {site.deposit} € · bei Rückgabe sofort zurück</li>
-            <li>Voll übernehmen · voll zurückgeben</li>
-          </ul>
-        </section>
-
-        {/* ── RESERVIERUNG ── */}
-        <section id="reservieren" className="sec">
-          <div className="sec-label mono" data-reveal>
-            <span>03</span> Reservierung
-          </div>
-          <h2 className="h2 h2-wide" data-reveal>Wann brauchst du den Bus?</h2>
-          <div data-reveal>
-            <BookingForm />
-          </div>
-        </section>
-
-        {/* ── FAQ ── */}
-        <section id="faq" className="sec sec-line">
-          <div className="sec-label mono" data-reveal>
-            <span>04</span> Gut zu wissen
-          </div>
-          <div className="faq" data-reveal>
-            {site.faq.map((f, i) => (
-              <details key={f.q}>
-                <summary>
-                  <span className="mono">{String(i + 1).padStart(2, "0")}</span>
-                  <span className="q">{f.q}</span>
-                </summary>
-                <p>{f.a}</p>
-              </details>
-            ))}
+            </div>
           </div>
         </section>
       </main>
 
       <footer className="ft">
-        <div className="ft-top">
-          <div>
-            <span className="mono ft-k">Anrufen</span>
-            <a href={telHref} className="ft-big">{site.phone}</a>
+        <div className="wrap ft-in">
+          <div className="ft-l">
+            <b>{site.name}</b>
+            <span>{site.address}</span>
+            <a href={`mailto:${site.email}`}>{site.email}</a>
           </div>
-          <div>
-            <span className="mono ft-k">Schreiben</span>
-            <a href={`mailto:${site.email}`} className="ft-mid">{site.email}</a>
+          <div className="ft-r">
+            <a href="/impressum">Impressum & Datenschutz</a>
+            <span className="credit">
+              Fotos:{" "}
+              <a href="https://commons.wikimedia.org/wiki/File:2024_Mercedes-Benz_Vito_114_CDI_Lang_in_Arctic_White,_front_right.jpg" target="_blank" rel="noopener">Mr.choppers</a>,{" "}
+              <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>
+              {" · "}
+              <a href="https://commons.wikimedia.org/wiki/File:Mercedes-Benz_Vito_Kastenwagen_Innen_(447).JPG" target="_blank" rel="noopener">Thomas doerfer</a>,{" "}
+              <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>
+              {" · "}bearbeitet
+            </span>
           </div>
-          <div>
-            <span className="mono ft-k">Abholung</span>
-            <span className="ft-mid">{site.address}</span>
-          </div>
-        </div>
-        <div className="ft-word" aria-hidden>Weinviertler</div>
-        <div className="ft-bot mono">
-          <span>© {new Date().getFullYear()} {site.name}</span>
-          <span className="ft-credit">
-            Fotos:{" "}
-            <a href="https://commons.wikimedia.org/wiki/File:2024_Mercedes-Benz_Vito_114_CDI_Lang_in_Arctic_White,_front_right.jpg" target="_blank" rel="noopener">Mr.choppers</a>{" "}
-            (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>),{" "}
-            <a href="https://commons.wikimedia.org/wiki/File:Mercedes-Benz_Vito_Kastenwagen_Innen_(447).JPG" target="_blank" rel="noopener">Thomas doerfer</a>{" "}
-            (<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>), zugeschnitten
-          </span>
-          <a href="/impressum">Impressum</a>
         </div>
       </footer>
     </>

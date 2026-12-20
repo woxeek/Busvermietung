@@ -35,4 +35,4 @@ ADMIN_PASSWORD=test npm run dev
 Bez Redis sa dáta ukladajú do `.data/bookings.json` (len na testovanie).
 
 ## Fotky
-`public/img/vito.jpg` a `public/img/cockpit.jpg` sú z Wikimedia Commons (CC BY-SA, autori uvedení v pätičke webu – tento kredit tam musí ostať). Keď budú vlastné fotky auta, stačí prepísať tieto dva súbory a kredit v `app/page.tsx` zmazať.
+`public/img/vito.webp` (vyrezané auto bez pozadia, ŠPZ upravená na „MI · BUS 1“) a `public/img/cockpit.jpg` sú z Wikimedia Commons (CC BY-SA). Kredit autorov je v pätičke webu a musí tam ostať. Keď budú vlastné fotky, stačí tieto súbory prepísať a kredit v `app/page.tsx` zmazať.
