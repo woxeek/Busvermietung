@@ -53,13 +53,13 @@ export default function BookingForm() {
   if (done)
     return (
       <div className="book-done">
-        <div className="check">✓</div>
+        <div className="check mono">● Status: eingegangen</div>
         <h3>Anfrage gesendet!</h3>
         <p>
           Danke! Wir haben deine Anfrage für <b>{fmtRange(done.from, done.to)}</b> bekommen und melden uns so schnell wie
           möglich zur Bestätigung.
         </p>
-        <button className="btn ghost" onClick={() => setDone(null)}>
+        <button className="link" onClick={() => setDone(null)}>
           Weitere Anfrage
         </button>
       </div>
@@ -70,28 +70,28 @@ export default function BookingForm() {
   return (
     <div className="book">
       <div className="book-cal">
-        <p className="step"><span>1</span> Tage wählen</p>
+        <p className="step mono"><span>A</span> Zeitraum wählen</p>
         <Calendar blocked={blocked} value={range} onChange={setRange} />
-        <div className="legend">
+        <div className="legend mono">
           <span><i className="lg-free" /> frei</span>
           <span><i className="lg-busy" /> vergeben</span>
           <span><i className="lg-sel" /> deine Auswahl</span>
         </div>
-        <p className="hint">Tipp: Für einen Tag einmal tippen – für mehrere Tage Start und Ende antippen.</p>
+        <p className="hint">Ein Tag: einmal tippen. Mehrere Tage: Start und Ende antippen.</p>
       </div>
 
       <form className="book-form" onSubmit={submit}>
-        <p className="step"><span>2</span> Deine Daten</p>
+        <p className="step mono"><span>B</span> Deine Daten</p>
 
         <div className={`sel ${range ? "on" : ""}`}>
           {range ? (
             <>
               <div>
-                <small>Dein Termin</small>
+                <small className="mono">Dein Termin</small>
                 <b>{fmtRange(range.from, range.to)}</b>
               </div>
               <div className="sel-r">
-                <small>{days} {days === 1 ? "Tag" : "Tage"}</small>
+                <small className="mono">{days} {days === 1 ? "Tag" : "Tage"}</small>
                 <b>ca. {days * site.pricePerDay} €</b>
               </div>
             </>
@@ -127,8 +127,9 @@ export default function BookingForm() {
         <input name="website" tabIndex={-1} autoComplete="off" className="hp" aria-hidden />
 
         {error && <p className="err">{error}</p>}
-        <button className="btn primary full" disabled={busy}>
-          {busy ? "Wird gesendet …" : "Unverbindlich anfragen"}
+        <button className="cta full" disabled={busy}>
+          <span>{busy ? "Wird gesendet …" : "Unverbindlich anfragen"}</span>
+          <span className="cta-arr">→</span>
         </button>
         <p className="fine">
           Die Reservierung ist erst nach unserer Bestätigung fix. Lieber anrufen? <a href={telHref}>{site.phone}</a>

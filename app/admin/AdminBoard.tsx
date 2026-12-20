@@ -78,7 +78,7 @@ export default function AdminBoard({ bookings }: { bookings: Booking[] }) {
             <AddForm onDone={() => { setAdding(false); setTab("fix"); }} />
           ) : (
             <button className="btn ghost full add" onClick={() => setAdding(true)}>
-              + Termin selbst eintragen (z. B. Telefon)
+              + Termin eintragen
             </button>
           ))}
       </div>
