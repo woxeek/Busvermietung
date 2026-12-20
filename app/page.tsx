@@ -1,5 +1,6 @@
 import BookingForm from "@/components/BookingForm";
 import Reveal from "@/components/Reveal";
+import Cargo from "@/components/Cargo";
 import { site, telHref } from "@/site.config";
 
 const I = {
@@ -23,6 +24,8 @@ const uses = [
   { i: I.sofa, t: "Möbel holen", d: "Vom Möbelhaus oder Willhaben direkt nach Hause." },
   { i: I.trash, t: "Entrümpeln", d: "Keller leer – ab zum Altstoffsammelzentrum." },
 ];
+
+const fmt = (mm: number) => (mm / 1000).toFixed(2).replace(".", ",") + " m";
 
 const steps = [
   { t: "Tage wählen", d: "Im Kalender siehst du sofort, wann der Bus frei ist." },
@@ -69,17 +72,17 @@ export default function Home() {
           <div className="hero-car">
             <img
               src="/img/vito.webp"
-              srcSet="/img/vito-sm.webp 619w, /img/vito.webp 1238w"
-              sizes="(max-width: 700px) 100vw, 860px"
-              alt="Weißer Mercedes-Benz Vito Kastenwagen"
-              width={1238}
-              height={629}
+              srcSet="/img/vito-sm.webp 787w, /img/vito.webp 1180w"
+              sizes="(max-width: 700px) 100vw, 760px"
+              alt="Unser Mercedes-Benz Vito Kastenwagen"
+              width={1180}
+              height={795}
             />
           </div>
 
           <dl className="stats">
-            <div><dt>Laderaum</dt><dd>5,5<small> m³</small></dd></div>
-            <div><dt>Nutzlast</dt><dd>1.000<small> kg</small></dd></div>
+            <div><dt>Laderaum</dt><dd>{site.cargo.volume}<small> m³</small></dd></div>
+            <div><dt>Ladelänge</dt><dd>{(site.cargo.length / 1000).toFixed(1).replace(".", ",")}<small> m</small></dd></div>
             <div><dt>Führerschein</dt><dd>B</dd></div>
             <div><dt>ab / Tag</dt><dd>{site.pricePerDay}<small> €</small></dd></div>
           </dl>
@@ -88,18 +91,21 @@ export default function Home() {
         <section id="fahrzeug" className="sec">
           <div className="wrap">
             <div className="split">
-              <div className="split-img" data-reveal>
-                <img src="/img/cockpit.jpg" alt="Cockpit des Mercedes-Benz Vito" width={1050} height={529} loading="lazy" />
+              <div className="cargo" data-reveal>
+                <Cargo />
               </div>
               <div data-reveal>
-                <p className="eyebrow">Das Fahrzeug</p>
-                <h2>Viel Platz. Fährt sich wie ein Auto.</h2>
-                <p className="sub">
-                  Leicht zu fahren und mit Führerschein B erlaubt. Perfekt für alles, was nicht in den Kofferraum passt.
-                </p>
+                <p className="eyebrow">Laderaum</p>
+                <h2>Passt mehr rein, als du denkst.</h2>
+                <p className="sub">Hecktüren und seitliche Schiebetür – Waschmaschine, Sofa oder Europalette laden ohne Kampf.</p>
                 <dl className="specs">
-                  {site.specs.map((s) => (
-                    <div key={s.k}><dt>{s.k}</dt><dd>{s.v}</dd></div>
+                  <div><dt>Länge</dt><dd>{fmt(site.cargo.length)}</dd></div>
+                  <div><dt>Breite</dt><dd>{fmt(site.cargo.width)}</dd></div>
+                  <div><dt>Zwischen Radkästen</dt><dd>{fmt(site.cargo.betweenArches)}</dd></div>
+                  <div><dt>Höhe</dt><dd>{fmt(site.cargo.height)}</dd></div>
+                  <div><dt>Volumen</dt><dd>{site.cargo.volume} m³</dd></div>
+                  {site.specs.map((x) => (
+                    <div key={x.k}><dt>{x.k}</dt><dd>{x.v}</dd></div>
                   ))}
                 </dl>
               </div>
@@ -216,15 +222,7 @@ export default function Home() {
           </div>
           <div className="ft-r">
             <a href="/impressum">Impressum & Datenschutz</a>
-            <span className="credit">
-              Fotos:{" "}
-              <a href="https://commons.wikimedia.org/wiki/File:2024_Mercedes-Benz_Vito_114_CDI_Lang_in_Arctic_White,_front_right.jpg" target="_blank" rel="noopener">Mr.choppers</a>,{" "}
-              <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>
-              {" · "}
-              <a href="https://commons.wikimedia.org/wiki/File:Mercedes-Benz_Vito_Kastenwagen_Innen_(447).JPG" target="_blank" rel="noopener">Thomas doerfer</a>,{" "}
-              <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>
-              {" · "}bearbeitet
-            </span>
+            
           </div>
         </div>
       </footer>

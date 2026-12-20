@@ -34,5 +34,6 @@ ADMIN_PASSWORD=test npm run dev
 ```
 Bez Redis sa dáta ukladajú do `.data/bookings.json` (len na testovanie).
 
-## Fotky
-`public/img/vito.webp` (vyrezané auto bez pozadia, ŠPZ upravená na „MI · BUS 1“) a `public/img/cockpit.jpg` sú z Wikimedia Commons (CC BY-SA). Kredit autorov je v pätičke webu a musí tam ostať. Keď budú vlastné fotky, stačí tieto súbory prepísať a kredit v `app/page.tsx` zmazať.
+## Fotka a Laderaum
+`public/img/vito.webp` je vlastná fotka auta s odstráneným pozadím. Keď budeš mať fotku vo vyššom rozlíšení (originál z iPhonu), pošli ju a vymením ju.
+Rozmery nákladového priestoru sú v `site.config.ts` → `cargo` (teraz verzia „lang“: 2,83 m / 6,0 m³). Ak je auto „kompakt“ alebo „extralang“, zmeň tam dĺžku a objem.

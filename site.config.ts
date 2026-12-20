@@ -28,13 +28,21 @@ export const site = {
   extraKm: 0.3, // € pro Mehrkilometer
   deposit: 300, // Kaution in €
 
+  // Laderaum in mm – Werte für Vito Kastenwagen "lang" (Mercedes-Angaben).
+  // TODO prüfen: kompakt = 2586 mm / 5,5 m³ · lang = 2831 mm / 6,0 m³ · extralang = 3061 mm / 6,6 m³
+  cargo: {
+    length: 2831,
+    width: 1680,
+    betweenArches: 1270,
+    height: 1390,
+    volume: "6,0",
+  },
+  payload: "ca. 1.000 kg",
+
   specs: [
     { k: "Sitze", v: "2 + Fahrer" },
-    { k: "Laderaum", v: "ca. 5,5 m³" },
-    { k: "Ladelänge", v: "ca. 2,8 m" },
-    { k: "Nutzlast", v: "ca. 1.000 kg" },
     { k: "Führerschein", v: "Klasse B" },
-    { k: "Getriebe", v: "Schaltung" },
+    { k: "Nutzlast", v: "ca. 1.000 kg" },
   ],
 
   faq: [
